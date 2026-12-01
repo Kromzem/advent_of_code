@@ -1,20 +1,15 @@
 use anyhow::Result;
 use std::{fs, time::Instant};
-use year_2024::{day_10::Day10, day_11::Day11, day_8::Day8, day_9::Day9};
 
 use anyhow::bail;
-mod year_2024;
+
+// mod year_2024;
+mod year_2026;
 
 fn main() {
-    let puzzle = Day11::new();
-    let input = puzzle.load_input();
-    println!(
-        "Process solutions for day {} year {}",
-        puzzle.day(),
-        puzzle.year()
-    );
-    perform_solution("Part 1", || puzzle.solve_part_one(&input));
-    perform_solution("Part 2", || puzzle.solve_part_two(&input));
+    let puzzle = year_2026::day_one::Day1::new();
+    perform_solution("Part 1", || puzzle.solve_part_one());
+    perform_solution("Part 2", || puzzle.solve_part_two());
 }
 
 fn perform_solution(name: &str, func: impl Fn() -> i64) {
@@ -34,14 +29,16 @@ pub trait Puzzle<T>
 where
     T: PuzzleInput,
 {
-    fn year(&self) -> usize;
-    fn day(&self) -> usize;
+    fn year() -> usize;
+    fn day() -> usize;
 
     fn new() -> Self;
 
-    fn load_input(&self) -> T {
-        let year = self.year();
-        let day = self.day();
+    fn load_input() -> T {
+        let year = Self::year();
+        let day = Self::day();
+
+        println!("Load input for year {year} day {day}");
 
         T::parse(
             fs::read_to_string(format!("./inputs/{year}/{day}.txt"))
@@ -50,8 +47,8 @@ where
         )
     }
 
-    fn solve_part_one(&self, input: &T) -> i64;
-    fn solve_part_two(&self, input: &T) -> i64;
+    fn solve_part_one(&self) -> i64;
+    fn solve_part_two(&self) -> i64;
 }
 
 pub trait PuzzleInput {

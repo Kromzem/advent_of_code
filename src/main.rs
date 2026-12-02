@@ -7,7 +7,7 @@ use anyhow::bail;
 mod year_2026;
 
 fn main() {
-    let puzzle = year_2026::day_one::Day1::new();
+    let puzzle = year_2026::day_two::Day2::new();
     perform_solution("Part 1", || puzzle.solve_part_one());
     perform_solution("Part 2", || puzzle.solve_part_two());
 }

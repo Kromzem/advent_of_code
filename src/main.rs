@@ -1,5 +1,5 @@
 use anyhow::Result;
-use std::{fs, time::Instant};
+use std::{array::from_fn, fs, time::Instant};
 
 use anyhow::bail;
 
@@ -7,7 +7,7 @@ use anyhow::bail;
 mod year_2026;
 
 fn main() {
-    let puzzle = year_2026::day_two::Day2::new();
+    let puzzle = year_2026::day_three::Day3::new();
     perform_solution("Part 1", || puzzle.solve_part_one());
     perform_solution("Part 2", || puzzle.solve_part_two());
 }
@@ -33,6 +33,7 @@ where
     fn day() -> usize;
 
     fn new() -> Self;
+    fn from_input(input: T) -> Self;
 
     fn load_input() -> T {
         let year = Self::year();

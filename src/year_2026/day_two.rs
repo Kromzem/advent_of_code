@@ -31,9 +31,7 @@ impl Puzzle<Input> for Day2 {
 
         self.solve(&values)
     }
-}
 
-impl Day2 {
     fn from_input(input: Input) -> Self {
         let map = "roygbv"
             .chars()
@@ -43,7 +41,9 @@ impl Day2 {
 
         Self { map, input }
     }
+}
 
+impl Day2 {
     fn solve(&self, way: &Vec<char>) -> i64 {
         let mut p = 1;
 
